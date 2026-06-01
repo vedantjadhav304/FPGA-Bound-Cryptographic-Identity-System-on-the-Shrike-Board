@@ -1,0 +1,4 @@
+FinderPnRatio=50
+FinderPnIter=0
+PlaceDly=9327
+PEAKMEM=1374MB

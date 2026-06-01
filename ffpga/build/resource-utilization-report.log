@@ -1,0 +1,45 @@
+
+
+####   Resource Utilization Report   ####
+
+    Top level module name: top
+
+    Resource usage:
+      75 Logic 6-LUT CLBs
+          209 CLB LUTs utilized (up to 4 per CLB)
+                36 of which are 6-input LUTs
+                40 of which are dual 5-input LUTs
+               249 LUTs total
+          124 CLB FFs utilized (up to 4 pairs per CLB)
+               114 of which are LUT-FF combination
+                28 of which are dual-FFs
+                16 of which are dual-LUT-dual-FF combination
+               152 FFs total
+      24 I/O CLBs
+           10  Input pins
+            1  Input FFs utilized
+           37 Output pins
+           19 Output FFs utilized
+       2 Clocks
+           Clock 0: net    31, clk, Fanout: 75 CLBs
+           Clock 1: net   518, clk_n, Inverted of clock 31, Fanout: 1 CLBs
+           Total 2 unique clocks
+    need 0 DSP and 1 Logic-Memory FPGA 1K Tiles.
+
+ 
+####   Resource Utilization Complete   ####
+
+TILE-REQ:		0		0		0		2
+
+### Total FPGA resources from current floorplan: ###
+                       184 IOBs
+                       140 Logic 6-LUT CLBs
+                              40 CLBs support RAM/SR
+
+Usage of Logic CLBs is 53.6%.
+    Logic-Memory CLB for RAM/Shift-Register is 0.0%.
+Usage of LUTs is 37.3%.
+    dual-LUTs is 7.1%.
+Usage of FF is 22.1%.
+    dual-FF is 5.0%.
+Usage of IO CLB is 13.0%.

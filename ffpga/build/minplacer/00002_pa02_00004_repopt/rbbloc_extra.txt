@@ -1,0 +1,6 @@
+RBB 54: chip_tile_x=0, chip_tile_y=0, chip_x=22, chip_y=10
+RBB 55: chip_tile_x=0, chip_tile_y=0, chip_x=16, chip_y=20
+RBB 56: chip_tile_x=0, chip_tile_y=0, chip_x=19, chip_y=26
+RBB 57: chip_tile_x=0, chip_tile_y=0, chip_x=25, chip_y=10
+RBB 58: chip_tile_x=0, chip_tile_y=0, chip_x=28, chip_y=20
+RBB 59: chip_tile_x=0, chip_tile_y=0, chip_x=28, chip_y=26

@@ -1,0 +1,7 @@
+read -sv "../src/top.v" "../src/uart_rx.v" "../src/uart_tx.v" "../src/bram0_bb.v" "../src/BRAM0.v" "../src/spn_hash_core.v"
+synth_xilinx -nobram -noiopad -flatten -nodsp -abc9 -widemux 5 
+clean
+autoname
+write_verilog "post_synth_results.v"
+write_edif "netlist.edif"
+tee -q -o post_synth_report.txt stat

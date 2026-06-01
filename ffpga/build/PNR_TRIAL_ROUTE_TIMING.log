@@ -1,0 +1,249 @@
+Timing Summary
+==============
+
+   POST-ROUTE
+
+         Group  No. Clocks  No. Clock Pairs  WNS(ps)   TNS(ps)  TNS Endpoints      
+   -----------  ----------  ---------------  -------   -------  -------------      
+    <UDEF_clk>           2                2    -8461  -1959567            598      
+
+
+
+
+Clocks
+======
+
+            Clock    Clock net        Group  Constrained Period(ps)      Waveform(ps)   Achievable Period(ps)  Achievable Frequency(MHz)
+   --------------  -----------  -----------  ----------------------  -----------------  ---------------------  -------------------------
+         clk(inv)        clk_n   <UDEF_clk>           (auto) 2000            (1000,0)                  10460                     95.602 
+              clk          clk   <UDEF_clk>           (auto) 2000            (0,1000)                  10460                     95.602 
+
+
+
+
+Clock Relationships
+===================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+         clk(inv)        clk(inv)          <UDEF_clk>            0                                     0
+              clk             clk          <UDEF_clk>          597       -8461   -1958155            597
+         clk(inv)             clk          <UDEF_clk>            0                                     0
+              clk        clk(inv)          <UDEF_clk>            1       -1412      -1412              1
+
+
+
+
+Timing Details for Clock Pair clk(inv) and clk(inv)
+===================================================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+         clk(inv)        clk(inv)          <UDEF_clk>            0                                     0
+
+   No path.
+
+
+
+
+Timing Details for Clock Pair clk and clk
+=========================================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+              clk             clk          <UDEF_clk>          597       -8461   -1958155            597
+
+Path 11:
+   Slack (not met):                         -8461ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2327ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4177ps
+   - Propagation time:                      10291ps (55.4% logic, 44.6% route, logic stage 5)
+   - Delay of the launching clock:           2347ps
+   = Slack:                                 -8461ps
+
+   Instance/Pin or Net Name                                                                                                    Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                                                                         CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)       2347                     -                                                                                                                                                      
+   RBB_70/CLK                                                                                                                  RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            2347                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_70/DQ                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]        800     r            3147     {inst167: U_uart_rx.r_Clock_Count_FDRE_Q_8 (FDE,site=dff)}                                                                                       
+   U_uart_rx.r_Clock_Count[1]                                                                                                  Net         343             (fanout=2)       1192                     -                                                                                                                                                      
+   RBB_70/A2                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            4339                                                                                                                                                      
+   RBB_70/A                                                                                                                    RBB_6L       70  [TILE 0 0, RBB 16 24]       1085     r            5424     {inst176: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT2_O (LUT,site=alut)}            
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4[4]                      Net         303             (fanout=2)        932                     -                                                                                                                                                      
+   RBB_71/D5                                                                                                                   RBB_6L       71  [TILE 0 0, RBB 16 20]          -     r            6356                                                                                                                                                      
+   RBB_71/D                                                                                                                    RBB_6L       71  [TILE 0 0, RBB 16 20]        616     r            6972     {inst177: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4 (LUT,site=dlut)}           
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O[4]            Net         224             (fanout=1)        651                     -                                                                                                                                                      
+   RBB_64/A5                                                                                                                   RBB_6L       64  [TILE 0 0, RBB 16 22]          -     r            7623                                                                                                                                                      
+   RBB_64/A                                                                                                                    RBB_6L       64  [TILE 0 0, RBB 16 22]       1014     r            8637     {inst178: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4 (LUT,site=alut)} 
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4_O[3]  Net         259            (fanout=11)       1214                     -                                                                                                                                                      
+   RBB_67/C5                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r            9851                                                                                                                                                      
+   RBB_67/C                                                                                                                    RBB_6L       67  [TILE 0 0, RBB 13 24]       1122     r           10973     {inst234: U_uart_rx.r_SM_Main_FDRE_Q_CE_LUT6_O (LUT,site=clut,cluto)}                                                                            
+   U_uart_rx.r_SM_Main_FDRE_Q_CE                                                                                               Net         147             (fanout=1)        604                     -                                                                                                                                                      
+   RBB_67/A6                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r           11577     {<CE>inst233: U_uart_rx.r_SM_Main_FDRE_Q_2 (FDE,site=bff)}                                                                                       
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_67/CLK                                                                                                                  RBB_6L       67  [TILE 0 0, RBB 13 24]       1061     r           12638                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)      -2327                     -                                                                                                                                                      
+   clk                                                                                                                         CLOCK-PORT    -                      -    capture     r           10311                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Path 12:
+   Slack (not met):                         -8461ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2327ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4177ps
+   - Propagation time:                      10291ps (55.4% logic, 44.6% route, logic stage 5)
+   - Delay of the launching clock:           2347ps
+   = Slack:                                 -8461ps
+
+   Instance/Pin or Net Name                                                                                                    Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                                                                         CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)       2347                     -                                                                                                                                                      
+   RBB_70/CLK                                                                                                                  RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            2347                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_70/DQ                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]        800     r            3147     {inst167: U_uart_rx.r_Clock_Count_FDRE_Q_8 (FDE,site=dff)}                                                                                       
+   U_uart_rx.r_Clock_Count[1]                                                                                                  Net         343             (fanout=2)       1192                     -                                                                                                                                                      
+   RBB_70/A2                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            4339                                                                                                                                                      
+   RBB_70/A                                                                                                                    RBB_6L       70  [TILE 0 0, RBB 16 24]       1085     r            5424     {inst176: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT2_O (LUT,site=alut)}            
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4[4]                      Net         303             (fanout=2)        932                     -                                                                                                                                                      
+   RBB_71/D5                                                                                                                   RBB_6L       71  [TILE 0 0, RBB 16 20]          -     r            6356                                                                                                                                                      
+   RBB_71/D                                                                                                                    RBB_6L       71  [TILE 0 0, RBB 16 20]        616     r            6972     {inst177: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4 (LUT,site=dlut)}           
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O[4]            Net         224             (fanout=1)        651                     -                                                                                                                                                      
+   RBB_64/A5                                                                                                                   RBB_6L       64  [TILE 0 0, RBB 16 22]          -     r            7623                                                                                                                                                      
+   RBB_64/A                                                                                                                    RBB_6L       64  [TILE 0 0, RBB 16 22]       1014     r            8637     {inst178: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4 (LUT,site=alut)} 
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4_O[3]  Net         259            (fanout=11)       1214                     -                                                                                                                                                      
+   RBB_67/C5                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r            9851                                                                                                                                                      
+   RBB_67/C                                                                                                                    RBB_6L       67  [TILE 0 0, RBB 13 24]       1122     r           10973     {inst234: U_uart_rx.r_SM_Main_FDRE_Q_CE_LUT6_O (LUT,site=clut,cluto)}                                                                            
+   U_uart_rx.r_SM_Main_FDRE_Q_CE                                                                                               Net         147             (fanout=1)        604                     -                                                                                                                                                      
+   RBB_67/A6                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r           11577     {<CE>inst231: U_uart_rx.r_SM_Main_FDRE_Q (FDE,site=aff)}                                                                                         
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_67/CLK                                                                                                                  RBB_6L       67  [TILE 0 0, RBB 13 24]       1061     r           12638                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)      -2327                     -                                                                                                                                                      
+   clk                                                                                                                         CLOCK-PORT    -                      -    capture     r           10311                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+Path 13:
+   Slack (not met):                         -8461ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                           clk (rising edge)
+
+     Requested period:                       2000ps
+   + Delay of the capturing clock:           2327ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          4177ps
+   - Propagation time:                      10291ps (55.4% logic, 44.6% route, logic stage 5)
+   - Delay of the launching clock:           2347ps
+   = Slack:                                 -8461ps
+
+   Instance/Pin or Net Name                                                                                                    Type         ID     Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                                                                                                                                
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   clk                                                                                                                         CLOCK-PORT    -                      -     launch     r               0                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)       2347                     -                                                                                                                                                      
+   RBB_70/CLK                                                                                                                  RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            2347                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_70/DQ                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]        800     r            3147     {inst167: U_uart_rx.r_Clock_Count_FDRE_Q_8 (FDE,site=dff)}                                                                                       
+   U_uart_rx.r_Clock_Count[1]                                                                                                  Net         343             (fanout=2)       1192                     -                                                                                                                                                      
+   RBB_70/A2                                                                                                                   RBB_6L       70  [TILE 0 0, RBB 16 24]          -     r            4339                                                                                                                                                      
+   RBB_70/A                                                                                                                    RBB_6L       70  [TILE 0 0, RBB 16 24]       1085     r            5424     {inst176: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT2_O (LUT,site=alut)}            
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4[4]                      Net         303             (fanout=2)        932                     -                                                                                                                                                      
+   RBB_71/D5                                                                                                                   RBB_6L       71  [TILE 0 0, RBB 16 20]          -     r            6356                                                                                                                                                      
+   RBB_71/D                                                                                                                    RBB_6L       71  [TILE 0 0, RBB 16 20]        616     r            6972     {inst177: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4 (LUT,site=dlut)}           
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O[4]            Net         224             (fanout=1)        651                     -                                                                                                                                                      
+   RBB_64/A5                                                                                                                   RBB_6L       64  [TILE 0 0, RBB 16 22]          -     r            7623                                                                                                                                                      
+   RBB_64/A                                                                                                                    RBB_6L       64  [TILE 0 0, RBB 16 22]       1014     r            8637     {inst178: U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4 (LUT,site=alut)} 
+   U_uart_rx.r_Clock_Count_FDRE_Q_D_LUT6_O_I5_CARRY4_O_CI_CARRY4_CO_CI_CARRY4_CO_O_LUT6_O_I5_LUT5_O_I4_LUT5_I4_O_LUT5_I4_O[3]  Net         259            (fanout=11)       1214                     -                                                                                                                                                      
+   RBB_67/C5                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r            9851                                                                                                                                                      
+   RBB_67/C                                                                                                                    RBB_6L       67  [TILE 0 0, RBB 13 24]       1122     r           10973     {inst234: U_uart_rx.r_SM_Main_FDRE_Q_CE_LUT6_O (LUT,site=clut,cluto)}                                                                            
+   U_uart_rx.r_SM_Main_FDRE_Q_CE                                                                                               Net         147             (fanout=1)        604                     -                                                                                                                                                      
+   RBB_67/A6                                                                                                                   RBB_6L       67  [TILE 0 0, RBB 13 24]          -     r           11577     {<CE>inst232: U_uart_rx.r_SM_Main_FDRE_Q_1 (FDE,site=dff)}                                                                                       
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+   RBB_67/CLK                                                                                                                  RBB_6L       67  [TILE 0 0, RBB 13 24]       1061     r           12638                                                                                                                                                      
+   clk                                                                                                                         Clock net    31          (fanout=2341)      -2327                     -                                                                                                                                                      
+   clk                                                                                                                         CLOCK-PORT    -                      -    capture     r           10311                                                                                                                                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+Timing Details for Clock Pair clk(inv) and clk
+==============================================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+         clk(inv)             clk          <UDEF_clk>            0                                     0
+
+   No path.
+
+
+
+
+Timing Details for Clock Pair clk and clk(inv)
+==============================================
+
+       From Clock        To Clock               Group    Endpoints     WNS(ps)    TNS(ps)  TNS Endpoints
+   --------------  --------------  ------------------  -----------  ----------  ---------  -------------
+              clk        clk(inv)          <UDEF_clk>            1       -1412      -1412              1
+
+Path 3:
+   Slack (not met):                         -1412ps
+     Path type:                               SETUP
+     Group:                              <UDEF_clk>
+     Launching clock:                           clk (rising edge)
+     Capturing clock:                      clk(inv) (rising edge)
+
+     Requested period:                       1000ps
+   + Delay of the capturing clock:           2554ps
+   - Clock uncertainty:                       150ps
+   = Required time:                          3404ps
+   - Propagation time:                       2514ps (52.7% logic, 47.3% route, logic stage 1)
+   - Delay of the launching clock:           2302ps
+   = Slack:                                 -1412ps
+
+   Instance/Pin or Net Name   Type         ID    Location or Fanout   Delay(ps)  Edge  Arrival Time(ps)    Instance detail                
+   -----------------------------------------------------------------------------------------------------------------------------------------
+   clk                        CLOCK-PORT    -                     -     launch     r               0                                      
+   clk                        Clock net    31         (fanout=2341)       2302                     -                                      
+   RBB_50/CLK                 RBB_6L       50  [TILE 0 0, RBB 13 2]          -     r            2302                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------
+   RBB_50/DQ                  RBB_6L       50  [TILE 0 0, RBB 13 2]        800     r            3102     {inst466: clk_FFp (FD,site=dff)} 
+   clk_FFp_Q                  Net         520            (fanout=2)       1189                     -                                      
+   RBB_49/D6                  RBB_6L       49  [TILE 0 0, RBB 10 2]          -     r            4291     {inst467: clk_FFn (FD,site=dff)} 
+   -----------------------------------------------------------------------------------------------------------------------------------------
+   RBB_49/CLK                 RBB_6L       49  [TILE 0 0, RBB 10 2]        525     r            4816                                      
+   clk_n                      Clock net   518           (fanout=36)      -2554                     -                                      
+   clk_n                      CLOCK-PORT    -                     -    capture     r            2262                                      
+   -----------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
